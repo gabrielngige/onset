@@ -1,0 +1,90 @@
+/* General body styling for context */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    background-image: url('https://www.currencytransfer.com/wp-content/uploads/2025/03/blog-post-image-globalcurrency1.jpg'); /* background image for the page */
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin: 20px; /* Some margin around the card */
+    display: flex;
+    justify-content: center; /* Center the card horizontally */
+    align-items: center; /* Align card to the top if body is tall */
+    min-height: calc(100vh - 40px); /* Adjust min-height if body margin exists */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    flex-direction: column;
+}
+
+/* Styles for the main container element: .I4v0Kc.wlkW8.PZPZlf */
+.I4v0Kc.wlkW8.PZPZlf {
+    /* Layout: Treat as a flexible container for its children */
+    display: flex;
+    flex-direction: column; /* Stack children vertically by default */
+    gap: 20px; /* Space between the data column and chart column */
+
+    /* Sizing and Positioning */
+    width: 100%; /* Take full width of parent up to max-width */
+    max-width: 600px; /* Typical width for a content widget */
+    margin: 20px 0; /* Vertical margin, horizontal centering handled by body flexbox */
+
+    /* Appearance: Card-like design */
+    background-color: #ffffff; /* White background for the card */
+    border: 1px solid #dadce0; /* Subtle light gray border */
+    border-radius: 12px; /* Rounded corners for a modern feel */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Soft shadow for a floating effect */
+    padding: 24px; /* Internal spacing around the content */
+
+    /* Transition for subtle hover effects */
+    transition: all 0.3s ease-in-out;
+}
+
+.I4v0Kc.wlkW8.PZPZlf:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Slightly more pronounced shadow on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* Styles for the child elements within the card */
+
+/* Data Column (e.g., current rates, input fields) */
+#knowledge-currency__updatable-data-column {
+    /* Example styling for the data column */
+    /* Could contain sub-elements like currency selectors, amount inputs */
+    padding-bottom: 15px; /* Add some space at the bottom if needed */
+    border-bottom: 1px solid #eee; /* Separator from chart if applicable */
+    font-size: 1.1rem;
+    color: #3c4043;
+}
+
+/* Chart Column */
+#knowledge-currency__updatable-chart-column {
+    /* Example styling for the chart column */
+    min-height: 200px; /* Ensure chart area has some initial height */
+    background-color: #f0f2f5; /* Light background for chart area */
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #70757a;
+    font-size: 0.9rem;
+    /* Placeholder for actual chart or chart library */
+    content: "Currency Chart Placeholder"; /* This will not display for real elements */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .I4v0Kc.wlkW8.PZPZlf {
+        max-width: 90%; /* Adjust max-width for smaller screens */
+        padding: 16px; /* Reduce padding on smaller screens */
+        margin: 10px auto; /* Adjust margin */
+    }
+}
+
+@media (max-width: 480px) {
+    .I4v0Kc.wlkW8.PZPZlf {
+        border-radius: 8px; /* Slightly less rounded corners on very small screens */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08); /* Lighter shadow */
+        margin: 10px; /* Tighter margin for mobile */
+    }
+
+    #knowledge-currency__updatable-data-column {
+        font-size: 1rem;
+    }
+}

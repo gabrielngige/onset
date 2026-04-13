@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Exchange Rate Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Additional styles for the calculator */
+        .currency-input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .input-field label {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-field input,
+        .input-field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dadce0;
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field input:focus,
+        .input-field select:focus {
+            outline: none;
+            border-color: #4285f4;
+            box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background-color: #3367d6;
+        }
+
+        button:active {
+            background-color: #1a67d8;
+        }
+
+        button.swap-btn {
+            flex: 0 1 50px;
+            padding: 12px;
+            background-color: #f1f3f4;
+            color: #4285f4;
+        }
+
+        button.swap-btn:hover {
+            background-color: #e8eaed;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(180deg, rgba(34, 197, 94, 0.1) 0%, rgba(34, 197, 94, 0) 100%);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: url(#gradient);
+        }
+
+        .result-section {
+            background-color: #f0f2f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .result-section h3 {
+            margin: 0 0 15px 0;
+            color: #3c4043;
+            font-size: 1rem;
+        }
+
+        .result-display {
+            font-size: 2rem;
+            color: #4285f4;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .rate-info {
+            font-size: 0.9rem;
+            color: #70757a;
+            line-height: 1.6;
+        }
+
+        .error-message {
+            color: #d33b27;
+            padding: 12px;
+            background-color: #fde7e8;
+            border-radius: 6px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 15px;
+            color: #4285f4;
+        }
+
+        .spinner {
+            border: 3px solid #f0f2f5;
+            border-top: 3px solid #4285f4;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 480px) {
+            .currency-input-group {
+                flex-direction: column;
+            }
+
+            .input-field {
+                width: 100%;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .swap-btn {
+                flex: 1;
+            }
+
+            .result-display {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <h1 style="color:#4285f4; font-size: 50px;">CURRENCY CONVERTER</h1>
+   <!--login/signin-->
+   <div>
+    <a href="login.html"><button onclick="location.href='login.html#login'">LOGIN</button></a>
+    <a href="sign-in.html"><button onclick="location.href='sign-in.html#sign-in'">SIGN-IN</button></a>
+   </div>
+    <div class="I4v0Kc wlkW8 PZPZlf">
+           <!--chart/conversion result-->
+        <div id="knowledge-currency__updatable-chart-column">
+            <!--Chart-->
+        <div class="chart-container mb-8 border border-gray-700 rounded-lg p-4">
+            <svg width="100%" height="100%" viewBox="0 0 700 200" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#22c55e;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+                    </linearGradient>
+                </defs>
+
+                        <!--Grid lines-->
+                {[130, 129, 128, 127].map((val, idx) => (
+                    <g key={idx}>
+                        <line x1="0" y1={35 + idx * 40} x2="700" y2={35 + idx * 40} stroke="#374151" strokeWidth="1" />
+                        <text x="15" y={35 + idx * 40 + 5} fill="#9ca3af" fontSize="12">{val}</text>
+                    </g>
+                ))}
+
+                {/* Chart line with fill */}
+                    <path d={pathData} fill="url(#gradient)" stroke="#22c55e" strokeWidth="2" />
+
+                {/* Highlighted point */}
+                {chartData[chartData.length - 1] && (
+                <circle
+                    cx={(chartData[chartData.length - 1].x / 100) * 700}
+                    cy={200 - ((chartData[chartData.length - 1].y - minRate) / range) * 150}
+                    r="6"
+                    fill="#22c55e"/>
+                )}
+            </svg>
+        </div>
+
+            <!--conversion result-->
+            <div>
+                <div class="loading" id="loading">
+                   <div class="spinner"></div> Loading rates...
+                </div>
+                <div class="result-section" id="result-section" style="display: none;">
+                    <h3>Conversion Result</h3>
+                    <div class="result-display" id="result-display">0.00</div>
+                    <div class="rate-info" id="rate-info"></div>
+                </div>
+                <div class="error-message" id="error-message"></div>
+                <div id="placeholder" style="text-align: center; color: #70757a;">
+                    Enter a currency and amount, then click Convert to see results
+                </div>
+            </div>
+        </div>
+            <!--from currency input field-->
+        <div id="knowledge-currency__updatable-data-column">
+          <div class="currency-input-group">
+            <div class="input-field">
+                <label for="from-currency">From</label>
+                <select id="from-currency">
+                    <!-- JavaScript will inject 150+ options here -->
+                </select>
+            </div>
+               <!--amount input field-->
+            <div class="input-field">
+                <label for="amount">Amount</label>
+                <input type="number" id="amount" placeholder="Enter amount" value="1" min="0" step="0.01">
+            </div>
+          </div>
+             <!--To currency input field-->
+          <div class="currency-input-group">
+            <div class="input-field">
+               <label for="to-currency">To</label>
+               <select id="to-currency">
+                   <!-- JavaScript will inject 150+ options here -->
+               </select>
+            </div>
+          </div>
+        </div>  
+
+        <div class="button-group">
+            <button onclick="convertCurrency()">Convert</button>
+            <button class="swap-btn" onclick="swapCurrencies()" title="Swap currencies">swap ⇆</button>
+        </div>
+
+    </div>
+
+    <script>
+         // Currency List (Common Global + Top Crypto)
+        const currencies = {
+            "USD": "US Dollar", "KSH": "Kenyan Shilling", "EUR": "Euro", "GBP": "British Pound", "JPY": "Japanese Yen",
+            "AUD": "Australian Dollar", "CAD": "Canadian Dollar", "CHF": "Swiss Franc",
+            "CNY": "Chinese Yuan", "INR": "Indian Rupee", "MXN": "Mexican Peso",
+            "BRL": "Brazilian Real", "ZAR": "South African Rand", "HKD": "Hong Kong Dollar",
+            "SGD": "Singapore Dollar", "NZD": "New Zealand Dollar", "KRW": "South Korean Won",
+            "BTC": "Bitcoin", "ETH": "Ethereum", "SOL": "Solana", "BNB": "Binance Coin", 
+            "XRP": "Ripple", "ADA": "Cardano", "DOGE": "Dogecoin"
+        };
+
+        // Mock Exchange Rates (Value relative to 1 USD)
+        // To add more, just add the currency code and its value against $1 USD
+        const usdBaseRates = {
+            "USD": 1.0,
+            "KSH": 129.40,
+            "EUR": 0.92,
+            "GBP": 0.79,
+            "JPY": 151.60,
+            "AUD": 1.52,
+            "CAD": 1.35,
+            "CHF": 0.90,
+            "CNY": 7.23,
+            "INR": 83.30,
+            "MXN": 16.50,
+            "BRL": 5.05,
+            "ZAR": 18.60,
+            "HKD": 7.83,
+            "SGD": 1.34,
+            "NZD": 1.66,
+            "KRW": 1350.0,
+            "BTC": 0.000015, // Mock: 1 USD = 0.000015 BTC
+            "ETH": 0.00029,
+            "SOL": 0.0058,
+            "BNB": 0.0017,
+            "XRP": 1.65,
+            "ADA": 1.72,
+            "DOGE": 5.12
+        };
+
+        // Populate the dropdowns automatically
+        const fromSelect = document.getElementById('from-currency');
+        const toSelect = document.getElementById('to-currency');
+        const amountInput = document.getElementById('amount')
+
+        Object.entries(currencies).forEach(([code, name]) => {
+            const optionHTML = `<option value="${code}">${code} - ${name}</option>`;
+            fromSelect.innerHTML += optionHTML;
+            toSelect.innerHTML += optionHTML;
+        });
+
+        // Main Conversion Logic
+        function convertCurrency() {
+            const amount = document.getElementById('amount').value;
+            const fromCurrency = fromSelect.value;
+            const toCurrency = toSelect.value;
+        
+            const errorMsg = document.getElementById('error-msg') || { style: {} };
+            const loading = document.getElementById('loading') || { style: {} };
+            const resultSection = document.getElementById('result-section');
+            const placeholder = document.getElementById('placeholder');
+
+            // Reset UI
+            errorMsg.style.display = 'none';
+
+            if (!amount || amount <= 0) {
+                errorMsg.textContent = 'Please enter a valid amount';
+                errorMsg.style.display = 'block';
+                if(resultSection) resultSection.style.display = 'none';
+                if(placeholder) placeholder.style.display = 'block';
+                return;
+            }
+
+            // Show Loading
+            if(loading) loading.style.display = 'block';
+            if(resultSection) resultSection.style.display = 'none';
+            if(placeholder) placeholder.style.display = 'none';
+
+            // Simulate API delay
+            setTimeout(() => {
+                try {
+                    // Formula: (Amount / FromRate) * ToRate
+                    const rateFromUSD = usdBaseRates[fromCurrency];
+                    const rateToUSD = usdBaseRates[toCurrency];
+                
+                    if (!rateFromUSD || !rateToUSD) throw new Error('Rate not found');
+
+                    const effectiveRate = rateToUSD / rateFromUSD;
+                    const result = amount * effectiveRate;
+
+                    displayResult(amount, fromCurrency, toCurrency, result, effectiveRate);
+                    if(loading) loading.style.display = 'none';
+                } catch (error) {
+                    errorMsg.textContent = 'Error: ' + error.message;
+                    errorMsg.style.display = 'block';
+                    if(loading) loading.style.display = 'none';
+                }
+            }, 300);
+        }
+
+        function displayResult(amount, fromCurrency, toCurrency, result, rate) {
+            const resultDisplay = document.getElementById('result-display');
+            const rateInfo = document.getElementById('rate-info');
+            const resultSection = document.getElementById('result-section');
+            const placeholder = document.getElementById('placeholder');
+
+            // Formatting results (decimal precision for crypto vs fiat)
+            const decimals = (toCurrency === 'BTC' || toCurrency === 'ETH') ? 8 : 2;
+        
+            if(resultDisplay) resultDisplay.textContent = result.toFixed(decimals);
+            if(rateInfo) {
+                rateInfo.innerHTML = `
+                    <strong>${amount} ${fromCurrency}</strong> = <strong>${result.toFixed(decimals)} ${toCurrency}</strong><br>
+                    Exchange rate: <strong>1 ${fromCurrency} = ${rate.toFixed(6)} ${toCurrency}</strong>
+                `;
+            }
+
+            if(resultSection) resultSection.style.display = 'block';
+            if(placeholder) placeholder.style.display = 'none';
+        }
+
+        function swapCurrencies() {
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            convertCurrency();
+        }
+
+        // Event Listeners
+        document.getElementById('amount').addEventListener('input', convertCurrency);
+        fromSelect.addEventListener('change', convertCurrency);
+        toSelect.addEventListener('change', convertCurrency);
+    
+        document.getElementById('amount').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') convertCurrency();
+        });
+
+        // Initial conversion
+        window.onload = convertCurrency;
+    </script>    
+</body>
+</html>
