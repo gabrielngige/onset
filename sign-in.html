@@ -5,22 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currency Converter/Sign-in option</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .sign-in-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
 </head>
 <body>
     <div>
         <h2 style="color:#4285f4; font-size: 50px;">CURRENCY CONVERTER</h2>
     </div>
-    <div class="flex h-full flex-col justify-between gap-4">
-        <h2 style="color:#000000; border: 3px solid #f0f2f5; background-color: #f0f2f5; font-size: 30px;">sign-in</h2>
-    </div>
         <div class="I4v0Kc wlkW8 PZPZlf">
-        <form id="contact-form" action="index.js" method="post">
+            <h2>Sign In</h2>
+        <form action="/register" method="post">
             <label for="firstname">First Name:</label>
             <input type="text" id="firstname" name="first_name" required><br><br>
             <label for="lastname">Last Name:</label>
             <input type="text" id="lastname" name="last_name" required><br><br>
             <label for="email">Email:</label>
             <input type="email" id="email" name="email" required><br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
             <label for="phone">Phone:</label>
             <input type="tel" id="phone" name="phone" placeholder="0712345678" maxlength="10" required><br><br>
             <label for="gender">Gender</label>
@@ -29,7 +78,7 @@
             <option value="female">Female</option>
             </select><br><br>
             <div class="button-group">
-                <button style=color:#4285f4; cursor:pointer; font-size: 1rem; onclick="submitForm()='sign-in.html#sign-in'">Submit</button>
+                <button onclick="submitForm()='sign-in.html#sign-in'">Submit</button>
             </div>
         </form>
         </div>    
